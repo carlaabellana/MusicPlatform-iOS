@@ -6,7 +6,7 @@ struct SongsView: View {
     @State private var searchText: String = ""
 
     var body: some View {
-        //https://adictosaltrabajo.com/2020/05/26/listas-con-paginacion-en-swiftui/
+
         NavigationStack {
             ZStack {
 
@@ -48,6 +48,7 @@ struct SongsView: View {
                             .foregroundColor(Color("Rosa_0"))
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()
+                            .submitLabel(.search)
                     }
                     .padding(12)
                     .background(Color.white.opacity(0.85))
@@ -107,9 +108,11 @@ struct SongsView: View {
             }
             .navigationBarTitleDisplayMode(.inline)
         }
-        .onChange(of: searchText) { _ in
-            if searchText.count >= 4 {
-                store.searchSongs(searchText: searchText)
+        .onSubmit {
+            let trimmedText = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+
+            if trimmedText.count >= 3 {
+                store.searchSongs(searchText: trimmedText)
             }
         }
     }

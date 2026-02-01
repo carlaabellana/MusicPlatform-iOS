@@ -3,7 +3,6 @@ import SwiftUI
 struct ContentView: View {
     
     @Environment(ItunesStore.self) private var store: ItunesStore
-    @AppStorage("darkModeEnabled") private var darkModeEnabled: Bool = false
     
     var body: some View {
         TabView {
@@ -23,7 +22,7 @@ struct ContentView: View {
                 Label("Profile", systemImage: "person")
             }
             
-        }.tint(.pink).preferredColorScheme(darkModeEnabled ? .dark : .light)
+        }.tint(.pink)
     }
 }
 

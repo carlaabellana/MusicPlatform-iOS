@@ -62,7 +62,7 @@ struct SongDetailView: View {
                         // Chips
                         HStack(spacing: 10) {
                             chip(text: song.primaryGenreName, systemImage: "music.note")
-                            chip(text: song.releaseDate, systemImage: "calendar")
+                            chip(text: formatDate(song.releaseDate), systemImage: "calendar")
                         }
 
                         // Info adicional
@@ -71,6 +71,10 @@ struct SongDetailView: View {
                             if let album = song.collectionName {
                                 infoRow(title: "Album", value: album)
                             }
+                            
+                            if let duration = song.trackTimeMillis {
+                                   infoRow(title: "Duration", value: formattedDuration(from: duration))
+                               }
 
                             if let price = song.trackPrice {
                                 infoRow(
@@ -123,6 +127,25 @@ struct SongDetailView: View {
         store.addToFavouriteSong(song: song)
         isFav.toggle()
     }
+    private func formattedDuration(from milliseconds: Int) -> String {
+        let totalSeconds = milliseconds / 1000
+        let minutes = totalSeconds / 60
+        let seconds = totalSeconds % 60
+        return String(format: "%d:%02d", minutes, seconds)
+    }
+    private func formatDate(_ isoDate: String) -> String {
+        let formatter = ISO8601DateFormatter()
+
+        guard let date = formatter.date(from: isoDate) else {
+            return isoDate
+        }
+
+        let output = DateFormatter()
+        output.dateFormat = "yyyy-MM-dd"
+
+        return output.string(from: date)
+    }
+
 
     private func chip(text: String, systemImage: String) -> some View {
         HStack(spacing: 6) {

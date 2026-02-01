@@ -29,10 +29,6 @@ struct SongsRowView: View {
             }
 
             Spacer()
-
-            // (Opcional futuro) estrella de favoritos
-            // Image(systemName: "star")
-            //     .foregroundStyle(Color("Rosa_4"))
         }
         .padding(12)
         .background(
@@ -46,5 +42,6 @@ struct SongsRowView: View {
         .shadow(color: .black.opacity(0.06), radius: 6, x: 0, y: 2)
         .padding(.vertical, 2)
         .padding(.horizontal, 15)
+        .listRowBackground(Color.clear)
     }
 }

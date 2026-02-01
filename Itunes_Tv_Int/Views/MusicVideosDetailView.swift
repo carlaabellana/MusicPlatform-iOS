@@ -10,8 +10,6 @@ struct MusicVideoDetailView: View {
     var body: some View {
         
         ZStack {
-
-            // Fondo rosita
             LinearGradient(
                 colors: [
                     Color("Rosa_1"),
@@ -27,10 +25,8 @@ struct MusicVideoDetailView: View {
             ScrollView {
                 VStack {
 
-                    // CAJITA PRINCIPAL
                     VStack(alignment: .center, spacing: 18) {
                         
-                        // Imagen
                         AsyncImage(url: URL(string: musicVideo.artworkUrl100 ?? "")) { image in
                             image
                                 .resizable()
@@ -42,7 +38,6 @@ struct MusicVideoDetailView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 14))
                         .shadow(color: .black.opacity(0.08), radius: 6, x: 0, y: 3)
                         
-                        // Título y artista
                         VStack(spacing: 6) {
                             Text(musicVideo.trackName)
                                 .font(.title2.bold())
@@ -54,8 +49,6 @@ struct MusicVideoDetailView: View {
                                 .foregroundStyle(Color("Rosa_1"))
                                 .multilineTextAlignment(.center)
                         }
-                        //Text("test")
-                    
                         
                         Button(action: toggleFavourite) {
                             Image(systemName: isFav ? "star.fill" : "star")
@@ -63,13 +56,11 @@ struct MusicVideoDetailView: View {
                                 .font(.title2)
                         }
                         
-                        // Chips
                         HStack(spacing: 10) {
                             chip(text: musicVideo.primaryGenreName, systemImage: "music.note")
-                            chip(text: musicVideo.releaseDate, systemImage: "calendar")
+                            chip(text: formatDate(musicVideo.releaseDate), systemImage: "calendar")
                         }
 
-                        // Preview centrado
                         Text("Preview")
                             .font(.headline)
                             .foregroundStyle(Color("Rosa_0"))
@@ -77,7 +68,6 @@ struct MusicVideoDetailView: View {
                             .multilineTextAlignment(.center)
                             .padding(.top, 4)
 
-                        // Video preview
                         if let previewUrl = musicVideo.previewUrl,
                            let url = URL(string: previewUrl) {
 
@@ -110,9 +100,9 @@ struct MusicVideoDetailView: View {
         }
         .navigationTitle("Music Video")
         .navigationBarTitleDisplayMode(.inline)
-        .navigationBarBackButtonHidden(true) // quita el botón gris
+        .navigationBarBackButtonHidden(true)
         .toolbar {
-            // Botón volver atrás personalizado
+
             ToolbarItem(placement: .navigationBarLeading) {
                 Button {
                     dismiss()
@@ -136,7 +126,6 @@ struct MusicVideoDetailView: View {
         isFav.toggle()
     }
 
-    // Chip reutilizable (solo UI)
     private func chip(text: String, systemImage: String) -> some View {
         HStack(spacing: 6) {
             Image(systemName: systemImage)
@@ -152,6 +141,19 @@ struct MusicVideoDetailView: View {
             Capsule().stroke(Color("Rosa_4").opacity(0.35), lineWidth: 1)
         )
     }
+    private func formatDate(_ isoDate: String) -> String {
+        let formatter = ISO8601DateFormatter()
+
+        guard let date = formatter.date(from: isoDate) else {
+            return isoDate
+        }
+
+        let output = DateFormatter()
+        output.dateFormat = "yyyy-MM-dd"
+
+        return output.string(from: date)
+    }
+
 }
 
 #Preview {

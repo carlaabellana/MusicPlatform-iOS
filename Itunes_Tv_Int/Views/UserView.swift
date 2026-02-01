@@ -1,12 +1,14 @@
 import SwiftUI
 
 struct UserView: View {
+    @Environment(ItunesStore.self) private var store: ItunesStore
+    @State private var showLogoutAlert = false
 
+    
     var body: some View {
         NavigationStack {
             ZStack {
 
-                // Fondo rosita
                 LinearGradient(
                     colors: [
                         Color("Rosa_1"),
@@ -22,7 +24,6 @@ struct UserView: View {
                 ScrollView {
                     VStack(spacing: 24) {
 
-                        // 👤 CABECERA PERFIL
                         VStack(spacing: 12) {
 
                             Image(systemName: "person.crop.circle.fill")
@@ -37,22 +38,32 @@ struct UserView: View {
                                 .clipShape(Circle())
                                 .shadow(color: .black.opacity(0.1), radius: 6)
 
-                            Text("Marisa Prieto")
+                            Text("Paula Prieto")
                                 .font(.title.bold())
                                 .foregroundStyle(Color("Rosa_0"))
 
-                            Text("@m.prieto09")
+                            Text("@paula.prieto09")
                                 .font(.subheadline)
                                 .foregroundStyle(Color("Rosa_5"))
                         }
                         .padding(.top, 20)
-
-                        // 📊 STATS
+                        
                         HStack(spacing: 20) {
-                            profileStat(title: "Songs", value: "128")
-                            profileStat(title: "Videos", value: "54")
-                            profileStat(title: "Favorites", value: "23")
+                            profileStat(
+                                title: "Songs",
+                                value: "\(store.favouriteSongs.count)"
+                            )
+
+                            profileStat(
+                                title: "Videos",
+                                value: "\(store.favouriteVideos.count)"
+                            )
+                            profileStat(
+                                title: "Favorites",
+                                value: "\(store.favouriteSongs.count + store.favouriteVideos.count)"
+                            )
                         }
+
                         .padding()
                         .background(
                             RoundedRectangle(cornerRadius: 20)
@@ -65,18 +76,21 @@ struct UserView: View {
                         .shadow(color: .black.opacity(0.08), radius: 8)
                         .padding(.horizontal, 16)
 
-                        // ⚙️ OPCIONES
                         VStack(spacing: 14) {
-
-                            profileRow(icon: "star.fill", title: "My Favorites")
-
                             NavigationLink {
-                                PreferencesView()
+                                FavoriteView()
                             } label: {
-                                profileRow(icon: "gearshape.fill", title: "Preferences")
+                                profileRow(icon: "star.fill", title: "My Favorites")
                             }
-
-                            profileRow(icon: "arrow.right.square", title: "Log out", isDestructive: true)
+                            Button {
+                                showLogoutAlert = true
+                            } label: {
+                                profileRow(
+                                    icon: "arrow.right.square",
+                                    title: "Log out",
+                                    isDestructive: true
+                                )
+                            }
                         }
                         .padding()
                         .background(
@@ -97,9 +111,17 @@ struct UserView: View {
             }
             .navigationTitle("Profile")
             .navigationBarTitleDisplayMode(.inline)
+            .alert("Log out", isPresented: $showLogoutAlert) {
+                Button("Cancel", role: .cancel) {}
+                Button("Log out", role: .destructive) {
+                    store.clearFavorites()
+                }
+
+            } message: {
+                Text("Your favorites will be cleared.")
+            }
         }
     }
-
     private func profileStat(title: String, value: String) -> some View {
         VStack(spacing: 4) {
             Text(value)
@@ -145,5 +167,5 @@ struct UserView: View {
 }
 
 #Preview {
-    UserView()
+    UserView().environment(ItunesStore())
 }

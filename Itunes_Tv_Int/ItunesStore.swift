@@ -1,35 +1,3 @@
-/*import SwiftUI
-import Observation
-
-@Observable
-class ItunesStore {
-    // private(set) var musicVideos: Array<MusicVideo> = []
-    // private(set) var songs: Array<Song> = []
-    private(set) var state = APIState.idle
-    private(set) var datadummy = dummyMusicVideos
-    func search(searchText: String, type: String){
-        //SEARCH IN API
-        print("search: \(searchText), type: \(type)")
-
-        // si el estado no es idle quiere decir que esta procesando una peticion
-        // para evitar que se hagan varias peticiones a la vez se continua solo 
-        // solo si el estado es idle
-        guard self.state == APIState.idle else {return}
-
-        // mientras no devuelva la peticion el estado sera loading
-        self.state = .loading
-        
-        // como es una funcion asincrona se usa Task
-        Task{
-            do {
-                let data = try await APIService.fetchData(stringURL: "https://itunes.apple.com/search?term=\(searchText)&media=\(type)")
-                self.state = .loaded(data.results)
-            } catch {
-                self.state = .error(error.localizedDescription)
-            }
-        }
-    }*/
-
 import SwiftUI
 import Observation
 
@@ -42,11 +10,9 @@ class ItunesStore {
     private(set) var favouriteVideos: [MusicVideo] = []
     private(set) var country: String = ""
     
-    // PAGINATION
     private var songsPagination = PaginationState()
     private var videosPagination = PaginationState()
 
-    // SONGS
     func searchSongs(searchText: String) {
         let cleaned = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cleaned.isEmpty else {
@@ -170,5 +136,10 @@ class ItunesStore {
 
         loadSongsPage()
     }
+    func clearFavorites() {
+        favouriteSongs.removeAll()
+        favouriteVideos.removeAll()
+    }
+
 }
 

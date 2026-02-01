@@ -29,11 +29,6 @@ struct MusicVideosRowView: View {
             }
 
             Spacer()
-            
-            // (Opcional futuro) estrella de favoritos
-            // Image(systemName: "star")
-            //
-            
         }
         .padding(12)
         .background(
@@ -47,6 +42,8 @@ struct MusicVideosRowView: View {
         .shadow(color: .black.opacity(0.06), radius: 6, x: 0, y: 2)
         .padding(.vertical, 6)
         .padding(.horizontal, 15)
+        .listRowBackground(Color.clear)
+
     }
 }
 
